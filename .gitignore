@@ -1,7 +1,5 @@
 *.pyc
-*/*.pyc
-*/*/*.pyc
-*/*/*/*.pyc
+__pycache__/
  Makefile.in
 aclocal.m4
 analyse/2d/Makefile.in
