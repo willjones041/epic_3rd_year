@@ -31,6 +31,7 @@ epic2d_SOURCES = 				\
 	parcels/parcel_correction.f90		\
 	parcels/parcel_netcdf.f90		\
 	parcels/prec_parcel_netcdf.f90		\
+	parcels/prec_parcel_source.f90	\
 	parcels/parcel_diagnostics_netcdf.f90	\
 	tri_inversion.f90			\
 	utils/utils.f90				\

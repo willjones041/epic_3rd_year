@@ -42,4 +42,6 @@ unit-tests/mpi/Makefile.in
 unit-tests/netcdf/Makefile.in		
 Makefile.in
 unit-tests/netcdf/Makefile.in
-.gitignore
+results
+src/config.h.in~
+configure~

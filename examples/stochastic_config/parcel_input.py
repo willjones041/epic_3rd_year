@@ -3,8 +3,8 @@ try:
     import numpy as np
     import math 
 
-    nx = 1280
-    nz = 500
+    nx = 320
+    nz = 125
     # Set the origin
     origin = np.array((0.0, 0.0))
     # Set the extent
@@ -17,7 +17,7 @@ try:
     #initialise the potential temperature
     
     theta_env = 300.0
-    theta_pert = -2.0
+    theta_pert = 0
     
     
     #Set other constants
@@ -27,7 +27,7 @@ try:
     r_d = 287.04
     c_p = 1004.0
     RH = 0.70  # relative humidity
-    RH_bubble = 0.95  # saturated inside the bubble
+    RH_bubble = 0.70 # saturated inside the bubble
 
 
     n_par_res = 3
@@ -36,7 +36,7 @@ try:
     tuple_ncells = (np.int32(nx),np.int32(nz))
 
     ncp = nc_parcels()
-    ncp.open('EV10.nc')
+    ncp.open('test_parcel_restart.nc')
     ncp.add_box(origin=origin, ncells=tuple_ncells, extent=extent)
 
 

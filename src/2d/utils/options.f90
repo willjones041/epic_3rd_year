@@ -102,6 +102,20 @@ module options
     end type damping_info_type
 
     type(damping_info_type) :: damping
+
+    ! Constant source
+    type constant_source_type
+        double precision :: qrin        =0.001 ! kg/kg per second
+        double precision :: Nrin        =60000 ! Nr / m^3 per second
+        double precision :: seed_pos(2)    = (/6400.,3000./)
+        double precision :: line_start(2)  = (/5900.,3000./)
+        double precision :: line_end(2) =    (/6900.,3000./)
+        integer          :: n_line_points = 100
+        logical          :: l_line_source = .true.
+    end type constant_source_type
+    
+    type(constant_source_type) :: constant_source
+
     
     contains
         ! parse configuration file
@@ -112,7 +126,7 @@ module options
             logical :: exists = .false.
 
             ! namelist definitions
-            namelist /EPIC/ field_file, field_tol, output, parcel, time, microphysics, damping
+            namelist /EPIC/ field_file, field_tol, output, parcel, time, microphysics, damping,constant_source
 
             ! check whether file exists
             inquire(file=filename, exist=exists)

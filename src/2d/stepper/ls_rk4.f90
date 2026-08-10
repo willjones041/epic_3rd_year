@@ -3,7 +3,7 @@
 !            (see https://doi.org/10.5194/gmd-10-3145-2017)
 ! =============================================================================
 module ls_rk4
-    use options, only : parcel
+    use options, only : parcel,constant_source
     use dynamic_parcels, only : parcels, n_parcels
     use precipitation_parcels, only : prec_parcels, n_prec_parcels
     use parcel_types, only : idealised_parcel_type, realistic_parcel_type
@@ -20,6 +20,7 @@ module ls_rk4
     use parameters, only : nx, nz
     use options, only : microphysics
     use timer, only : start_timer, stop_timer, timings
+    use prec_parcel_source, only: seed_line
     implicit none
 
     integer, parameter :: dp=kind(zero)           ! double precision
@@ -146,7 +147,10 @@ module ls_rk4
             ! we need to subtract 14 calls since we start and stop
             ! the timer multiple times which increments n_calls
             timings(rk4_timer)%n_calls =  timings(rk4_timer)%n_calls - 14
-    
+            if (constant_source%l_line_source) then
+                call seed_line(constant_source%qrin,constant_source%Nrin,constant_source%line_start,&
+                constant_source%line_end,constant_source%n_line_points,dt)
+            endif
             t = t + dt
         end subroutine ls_rk4_step
 
