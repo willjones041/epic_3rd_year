@@ -147,7 +147,8 @@ module ls_rk4
             ! we need to subtract 14 calls since we start and stop
             ! the timer multiple times which increments n_calls
             timings(rk4_timer)%n_calls =  timings(rk4_timer)%n_calls - 14
-            if (constant_source%l_line_source) then
+            ! Adding a constant rain source with time limit
+            if ((constant_source%l_line_source).and.(t <= constant_source%source_t_lim)) then
                 call seed_line(constant_source%qrin,constant_source%Nrin,constant_source%line_start,&
                 constant_source%line_end,constant_source%n_line_points,dt)
             endif

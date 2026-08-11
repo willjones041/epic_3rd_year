@@ -110,6 +110,7 @@ module options
         double precision :: seed_pos(2)    = (/6400.,3000./)
         double precision :: line_start(2)  = (/5900.,3000./)
         double precision :: line_end(2) =    (/6900.,3000./)
+        double precision :: source_t_lim = 360
         integer          :: n_line_points = 100
         logical          :: l_line_source = .true.
     end type constant_source_type
