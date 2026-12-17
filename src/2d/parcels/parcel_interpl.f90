@@ -6,7 +6,7 @@ module parcel_interpl
     use constants, only : zero, one, two
     use timer, only : start_timer, stop_timer
     use parameters, only : nx, nz, vmin
-    use options, only : parcel
+    use options, only : parcel, microphysics
     use dynamic_parcels, only : parcels, n_parcels
     use parcel_bc, only : apply_periodic_bc
     use parcel_types, only : idealised_parcel_type, realistic_parcel_type
@@ -330,7 +330,7 @@ module parcel_interpl
             integer          :: n, p, i, j
             double precision :: pvol, weight(0:1, 0:1), btot
 
-            call parcels%saturation_adjustment
+            call parcels%saturation_adjustment(microphysics%l_condensation)
             
             call start_timer(par2grid_timer)
             vortg = zero

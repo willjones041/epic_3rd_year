@@ -85,6 +85,7 @@ module options
         logical          :: l_evaporation = .true.
         logical          :: l_loading = .true.
         logical          :: l_homogeneous = .false.
+        logical          :: l_condensation = .true. ! if true, condensation is allowed, otherwise only evaporation is allowed
         double precision :: microphysics_size_factor = 10.0d0    ! Average number of prec_parcels per grid box allowed.
         character(len=512) :: prec_file = ''
     end type microphysics_info_type
@@ -111,7 +112,7 @@ module options
         double precision :: line_start(2)  = (/5900.,3000./)
         double precision :: line_end(2) =    (/6900.,3000./)
         double precision :: source_t_lim = 360
-        integer          :: n_line_points = 100
+        double precision         :: prec_spacing = 10
         logical          :: l_line_source = .true.
     end type constant_source_type
     
@@ -203,6 +204,7 @@ module options
             call write_netcdf_attribute(ncid, "microphysics_l_evaporation", microphysics%l_evaporation)
             call write_netcdf_attribute(ncid, "microphysics_l_loading", microphysics%l_loading)
             call write_netcdf_attribute(ncid, "microphysics_homogeneous", microphysics%l_homogeneous)
+            call write_netcdf_attribute(ncid, "microphysics_l_condensation", microphysics%l_condensation)
             call write_netcdf_attribute(ncid, "microphysics_size_factor", microphysics%microphysics_size_factor)
             call write_netcdf_attribute(ncid, "microphysics_prec_file", microphysics%prec_file)
 

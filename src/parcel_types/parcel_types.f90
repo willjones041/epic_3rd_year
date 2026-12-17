@@ -568,12 +568,14 @@
             endif
        end subroutine realistic_assign_m2p
 
-       subroutine idealised_saturation_adjustment(this)
+       subroutine idealised_saturation_adjustment(this,l_condensation)
             class(idealised_parcel_type), intent(inout) :: this
+            logical, intent(in) :: l_condensation
        end subroutine idealised_saturation_adjustment
 
-       subroutine realistic_saturation_adjustment(this)
+       subroutine realistic_saturation_adjustment(this,l_condensation)
             class(realistic_parcel_type), intent(inout) :: this
+            logical, intent(in) :: l_condensation
             double precision :: press, exn, temp, temp_low, qt_start, ql_start, ql_iter
             double precision :: theta_start, temp_start, qsat
             double precision :: err_at_temp, err_at_temp_inv_deriv,efact,divfact, this_height
@@ -751,7 +753,7 @@
         logical, intent(in) :: l_single_droplet_size,l_homogeneous
         integer :: n
         
-        !$omp parallel do default(shared) private(n,exn,temp,ro_air,slope,vent_r,abliq,ws,press)
+        !$omp parallel do default(shared) private(n,exn,temp,ro_air,slope,vent_r,abliq,ws,press,D,vterm)
         do n = 1, this%local_num
             
             press = p_surf*exp(-this%position(this%z_dim,n)/pressure_scale_height)
@@ -770,6 +772,9 @@
                 vent_r = 2*pi*D*(0.78 + 0.31*(sc**(f13))*(((vterm*D*rho_air)/visc)**(f12)))
                 this%delta_qr_substep(n) =  &
                     -(1.0 - this%qv(n)/ws) * vent_r * abliq * this%nr(n) 
+                if (this%delta_qr_substep(n) > 0.0) then
+                    this%delta_qr_substep(n) = 0.0
+                end if
             else
                slope = ((pi/6)*(rho_w/ro_air)*(this%nr(n)/this%qr(n))*(mu+1)*(mu+2)*(mu+3))**((f13)) 
                vent_r = two*pi*(this%nr(n))*ro_air* &

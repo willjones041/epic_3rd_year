@@ -43,3 +43,4 @@ unit-tests/netcdf/Makefile.in
 results
 src/config.h.in~
 configure~
+examples

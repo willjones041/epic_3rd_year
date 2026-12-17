@@ -141,7 +141,7 @@ program epic2d
                     call apply_gradient(parcel%gradient_pref, parcel%max_compression)
                 enddo
 
-                call parcels%saturation_adjustment
+                call parcels%saturation_adjustment(microphysics%l_condensation)
                 
             enddo
             

@@ -134,9 +134,10 @@ module parcel_container
     end interface
 
     interface
-        subroutine dynamic_parcel_saturation_adjustment(this)
+        subroutine dynamic_parcel_saturation_adjustment(this,l_condensation)
             import dynamic_parcel_type
             class(dynamic_parcel_type), intent(inout) :: this
+            logical, intent(in) :: l_condensation
         end subroutine dynamic_parcel_saturation_adjustment
     end interface
 
